@@ -19,70 +19,9 @@ function App() {
 
   const [errors, setErrors] = useState({});
 
-  useEffect(() => {
-    if (showForm && firstInputRef.current) {
-      firstInputRef.current.focus();
-    }
-  }, [showForm]);
-
-  const closeModal = () => {
-    setShowForm(false);
-    setErrors({});
-    if (openBtnRef.current) openBtnRef.current.focus();
-  };
-
-  const validate = (data) => {
-    const newErrors = {};
-    const nameRegex = /^[a-zA-Z .]{2,}$/;
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    const phoneRegex = /^[0-9]{10}$/;
-    const locationRegex = /^[a-zA-Z0-9 ,.-]{2,}$/;
-
-    if (!nameRegex.test(data.name)) {
-      newErrors.name = "Enter a valid name.";
-    }
-    if (!data.role.trim()) {
-      newErrors.role = "Role is required.";
-    }
-    if (!emailRegex.test(data.email)) {
-      newErrors.email = "Enter a valid email.";
-    }
-    if (!phoneRegex.test(data.phone)) {
-      newErrors.phone = "Phone must be 10 digits.";
-    }
-    if (!locationRegex.test(data.location)) {
-      newErrors.location = "Enter a valid location.";
-    }
-    if (!data.bio.trim() || data.bio.trim().length < 10) {
-      newErrors.bio = "Bio should be at least 10 characters.";
-    }
-
-    return newErrors;
-  };
-
+// Write your JavaScript Logic here
   const handleSubmit = (e) => {
-    e.preventDefault();
-    const formData = new FormData(e.target);
-
-    const data = {
-      name: formData.get("name"),
-      role: formData.get("role"),
-      email: formData.get("email"),
-      phone: formData.get("phone"),
-      location: formData.get("location"),
-      bio: formData.get("bio"),
-    };
-
-    const validationErrors = validate(data);
-
-    if (Object.keys(validationErrors).length > 0) {
-      setErrors(validationErrors);
-      return;
-    }
-
-    setPersonalInfo(data);
-    setErrors({});
-    setShowForm(false);
+    
   };
 
   return (
@@ -90,7 +29,6 @@ function App() {
       <div className="topbar">
         <button
           ref={openBtnRef}
-          onClick={() => setShowForm(true)}
           className="primary-btn"
         >
           Edit Profile
@@ -135,7 +73,7 @@ function App() {
       </main>
 
       {showForm && (
-        <div className="modal-overlay" onClick={closeModal}>
+        <div className="modal-overlay" >
           <div
             className="modal-content"
             role="dialog"
@@ -145,7 +83,7 @@ function App() {
           >
             <div className="modal-header">
               <h2 id="modal-title">Edit Profile</h2>
-              <button className="icon-btn" onClick={closeModal}>
+              <button className="icon-btn" >
                 ×
               </button>
             </div>
